@@ -1,0 +1,132 @@
+<div class="signup-container">
+  <mat-card class="signup-card">
+    <mat-card-header>
+      <mat-card-title>Create Account</mat-card-title>
+      <mat-card-subtitle>Join us today</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <div class="name-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>First Name</mat-label>
+            <input
+              matInput
+              type="text"
+              formControlName="firstName"
+              placeholder="First name"
+              autocomplete="given-name">
+            <mat-icon matSuffix>person</mat-icon>
+            @if (signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched) {
+              <mat-error>{{ getFieldErrorMessage('firstName') }}</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Last Name</mat-label>
+            <input
+              matInput
+              type="text"
+              formControlName="lastName"
+              placeholder="Last name"
+              autocomplete="family-name">
+            @if (signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched) {
+              <mat-error>{{ getFieldErrorMessage('lastName') }}</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input
+            matInput
+            type="text"
+            formControlName="username"
+            placeholder="Choose a username"
+            autocomplete="username">
+          <mat-icon matSuffix>alternate_email</mat-icon>
+          @if (signupForm.get('username')?.invalid && signupForm.get('username')?.touched) {
+            <mat-error>{{ getFieldErrorMessage('username') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+            autocomplete="email">
+          <mat-icon matSuffix>email</mat-icon>
+          @if (signupForm.get('email')?.invalid && signupForm.get('email')?.touched) {
+            <mat-error>{{ getFieldErrorMessage('email') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="hidePassword() ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="Create a password"
+            autocomplete="new-password">
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hidePassword()">
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (signupForm.get('password')?.invalid && signupForm.get('password')?.touched) {
+            <mat-error>{{ getFieldErrorMessage('password') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirm Password</mat-label>
+          <input
+            matInput
+            [type]="hideConfirmPassword() ? 'password' : 'text'"
+            formControlName="confirmPassword"
+            placeholder="Confirm your password"
+            autocomplete="new-password">
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="toggleConfirmPasswordVisibility()"
+            [attr.aria-label]="'Hide password'"
+            [attr.aria-pressed]="hideConfirmPassword()">
+            <mat-icon>{{ hideConfirmPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched || signupForm.hasError('passwordMismatch')) {
+            <mat-error>{{ getFieldErrorMessage('confirmPassword') }}</mat-error>
+          }
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="signup-button full-width"
+          [disabled]="signupForm.invalid || isLoading()">
+          @if (isLoading()) {
+            <mat-spinner diameter="20"></mat-spinner>
+            Creating Account...
+          } @else {
+            Create Account
+          }
+        </button>
+      </form>
+    </mat-card-content>    <mat-card-actions>
+      <p class="login-link">
+        Already have an account?
+        <a routerLink="/login" mat-button color="primary">Sign In</a>
+      </p>
+    </mat-card-actions>
+  </mat-card>
+</div>

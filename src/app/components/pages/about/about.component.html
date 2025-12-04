@@ -1,0 +1,100 @@
+<div class="about-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <h1 class="page-title">About Angular Royal App</h1>
+    <p class="page-subtitle">
+      Building the future of web applications with cutting-edge technology and innovative solutions.
+    </p>
+  </div>
+
+  <!-- Mission Section -->
+  <mat-card class="mission-card">
+    <mat-card-content>
+      <h2 class="section-title">Our Mission</h2>
+      <p class="mission-text">
+        We are committed to delivering exceptional web applications that combine beautiful design,
+        robust functionality, and outstanding user experience. Our Angular Royal App represents
+        the pinnacle of modern web development, showcasing best practices and innovative features.
+      </p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Stats Section -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-item">
+          <h3 class="stat-value">{{ stat.value }}</h3>
+          <p class="stat-label">{{ stat.label }}</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Values Section -->
+  <div class="values-section">
+    <h2 class="section-title">Our Values</h2>
+    <div class="values-grid">
+      <mat-card class="value-card">
+        <mat-card-content>
+          <mat-icon class="value-icon">lightbulb</mat-icon>
+          <h3 class="value-title">Innovation</h3>
+          <p class="value-description">
+            We constantly push boundaries to deliver cutting-edge solutions that exceed expectations.
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="value-card">
+        <mat-card-content>
+          <mat-icon class="value-icon">verified_user</mat-icon>
+          <h3 class="value-title">Security</h3>
+          <p class="value-description">
+            Your data security and privacy are our top priorities in everything we build.
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="value-card">
+        <mat-card-content>
+          <mat-icon class="value-icon">groups</mat-icon>
+          <h3 class="value-title">Community</h3>
+          <p class="value-description">
+            We believe in building strong relationships and fostering a supportive community.
+          </p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Team Section -->
+  <div class="team-section">
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="team-grid">
+      @for (member of teamMembers; track member.name) {
+        <mat-card class="team-card">
+          <div class="team-avatar">{{ member.avatar }}</div>
+          <mat-card-content>
+            <h3 class="team-name">{{ member.name }}</h3>
+            <p class="team-role">{{ member.role }}</p>
+            <p class="team-bio">{{ member.bio }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <mat-card class="cta-section">
+    <mat-card-content>
+      <h2 class="cta-title">Ready to Join Us?</h2>
+      <p class="cta-description">
+        Get started today and experience the power of our platform.
+      </p>
+      <button mat-raised-button color="primary" routerLink="/contact">
+        <mat-icon>contact_mail</mat-icon>
+        Get in Touch
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>

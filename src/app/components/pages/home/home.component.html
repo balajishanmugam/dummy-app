@@ -1,0 +1,54 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome to Angular Royal App</h1>
+      <p class="hero-subtitle">
+        Experience the power of modern web development with our comprehensive Angular application
+        featuring authentication, dashboard, and beautiful Material Design.
+      </p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" routerLink="/services">
+          <mat-icon>rocket_launch</mat-icon>
+          Explore Services
+        </button>
+        <button mat-stroked-button color="primary" routerLink="/about">
+          Learn More
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <mat-icon class="hero-icon">account_balance</mat-icon>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features-section">
+    <h2 class="section-title">Key Features</h2>
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <mat-card class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>{{ feature.icon }}</mat-icon>
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </mat-card>
+      }
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <mat-card class="cta-section">
+    <div class="cta-content">
+      <h2 class="cta-title">Ready to Get Started?</h2>
+      <p class="cta-description">
+        Join thousands of users who trust our platform for their business needs.
+      </p>
+      <button mat-raised-button color="accent" routerLink="/contact">
+        <mat-icon>contact_mail</mat-icon>
+        Contact Us Today
+      </button>
+    </div>
+  </mat-card>
+</div>

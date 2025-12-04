@@ -1,0 +1,147 @@
+<div class="services-container">
+  <!-- Header Section -->
+  <div class="services-header">
+    <h1 class="page-title">Our Services</h1>
+    <p class="page-subtitle">
+      Comprehensive digital solutions to transform your business and drive growth
+    </p>
+  </div>
+
+  <!-- Services Grid -->
+  <div class="services-section">
+    <h2 class="section-title">What We Offer</h2>
+    <div class="services-grid">
+      @for (service of services; track service.id) {
+        <mat-card class="service-card">
+          <mat-card-header>
+            <div class="service-icon">
+              <mat-icon>{{ service.icon }}</mat-icon>
+            </div>
+            <mat-card-title>{{ service.title }}</mat-card-title>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <p class="service-description">{{ service.description }}</p>
+            
+            <div class="service-features">
+              @for (feature of service.features; track feature) {
+                <mat-chip-set>
+                  <mat-chip>{{ feature }}</mat-chip>
+                </mat-chip-set>
+              }
+            </div>
+            
+            <div class="service-price">{{ service.price }}</div>
+          </mat-card-content>
+          
+          <mat-card-actions>
+            <button mat-raised-button color="primary" routerLink="/contact">
+              Get Quote
+            </button>
+            <button mat-button color="primary">
+              Learn More
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  </div>
+
+  <!-- Packages Section -->
+  <div class="packages-section">
+    <h2 class="section-title">Service Packages</h2>
+    <div class="packages-grid">
+      @for (package of packages; track package.name) {
+        <mat-card class="package-card" [class.popular]="package.popular">
+          @if (package.popular) {
+            <div class="popular-badge">Most Popular</div>
+          }
+          
+          <mat-card-header>
+            <mat-card-title>{{ package.name }}</mat-card-title>
+            <mat-card-subtitle>{{ package.description }}</mat-card-subtitle>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <div class="package-price">{{ package.price }}</div>
+            
+            <ul class="package-features">
+              @for (feature of package.features; track feature) {
+                <li>
+                  <mat-icon class="feature-icon">check_circle</mat-icon>
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+          </mat-card-content>
+          
+          <mat-card-actions>
+            <button mat-raised-button 
+                    [color]="package.popular ? 'accent' : 'primary'" 
+                    class="package-button"
+                    routerLink="/contact">
+              Choose Package
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  </div>
+
+  <!-- Process Section -->
+  <mat-card class="process-section">
+    <mat-card-content>
+      <h2 class="section-title">Our Process</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <h3>Consultation</h3>
+          <p>We discuss your requirements and create a tailored solution plan.</p>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <h3>Design & Planning</h3>
+          <p>Our team creates detailed designs and project roadmaps.</p>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <h3>Development</h3>
+          <p>We build your solution using the latest technologies and best practices.</p>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <h3>Testing & Launch</h3>
+          <p>Thorough testing ensures quality before we launch your project.</p>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">5</div>
+          <h3>Support & Maintenance</h3>
+          <p>Ongoing support to keep your solution running smoothly.</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- CTA Section -->
+  <mat-card class="cta-section">
+    <mat-card-content>
+      <h2 class="cta-title">Ready to Get Started?</h2>
+      <p class="cta-description">
+        Let's discuss your project and find the perfect solution for your business needs.
+      </p>
+      <div class="cta-buttons">
+        <button mat-raised-button color="accent" routerLink="/contact">
+          <mat-icon>contact_mail</mat-icon>
+          Get Free Consultation
+        </button>
+        <button mat-stroked-button color="primary" routerLink="/about">
+          Learn About Us
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
